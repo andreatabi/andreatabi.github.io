@@ -12,6 +12,7 @@
 main{width:min(100%,1220px);margin:0 auto;padding:30px 28px 42px}
 a {color: #94d5ad;text-decoration: none;font-family: "Share Tech Mono", monospace;font-size: 14px;letter-spacing: 0.4px;}
 nav {display: flex;gap: 20px;margin: 0;}
+footer {font-family: "IBM Plex Mono", monospace;font-size: 11px;color: #739c80;margin-top: 40px;padding-top: 15px;border-top: 1px solid #344b3d;}
 button,input,select{font:inherit}button,select{cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .intro{padding:0 0 24px;border-bottom:1px solid var(--line);margin-bottom:20px}
@@ -119,7 +120,7 @@ nav{margin-bottom:14px;flex-wrap:wrap}a:hover,a:focus-visible{color:#000;backgro
 <h3>About this visualization</h3>
 <p>The animation uses a system of differential equations of the coarse-grained mircobiome model including resident bacteria (B), resident phages (P<sub>R</sub>), donor phages (P<sub>F</sub>) and <i>C. difficile</i> (C). 
   The model is well-mixed; particle positions and collisions are illustrative, not spatial predictions. The scenario settings are exploratory, not clinical outcomes. The CSV contains sampled trajectories.</p><a href="https://doi.org/10.64898/2026.06.02.729649" target="_blank" rel="noopener">[research paper]</a></div></div></details>
-
+<footer>&copy; 2026 Andrea Tabi</footer>
 </main><script>
 (function(root){
 const defaults={K:5,r:1.2,alpha:.05,gamma_BC:.05,gamma_CB:.05,mu_AB:.1,r_C:1,phi_B_R:.1,phi_C_R:.05,beta_BR:5,
