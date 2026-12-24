@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<title>Andrea Tabi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Michroma&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    background: #000000;
+    color: #94d5ad;
+    font-family: "IBM Plex Mono", monospace;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    width: 500px;
+    max-width: 90%;
+}
+
+h1 {
+    font-family: "Michroma", sans-serif;
+    font-size: 15px;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+p {
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+nav {
+    border-top: 1px solid #344a3d;
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+a {
+    color: #94d5ad;
+    text-decoration: none;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+}
+
+a:hover {
+    background: #94d5ad;
+    color: black;
+}
+
+.cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.85em;
+    background-color: #94d5ad;
+    margin-left: 6px;
+    vertical-align: baseline;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+    <h1>
+        <span id="name">ANDREA TABI</span><span class="cursor"></span>
+    </h1>
+
+    <div id="menu">
+
+        <p>theoretical biology &amp; complex systems</p>
+
+        <nav>
+            <a href="research.html">[research]</a>
+            <a href="projects.html">[projects]</a>
+        </nav>
+
+    </div>
+
+</main>
+
+<script>
+
+const title = "ANDREA TABI";
+let i = 0;
+
+const nameElement = document.getElementById("name");
+const menu = document.getElementById("menu");
+
+function typeWriter() {
+
+    if (i < title.length) {
+        nameElement.textContent += title.charAt(i);
+        i++;
+
+        setTimeout(typeWriter, 120);
+    } else {
+        menu.style.visibility = "visible";
+    }
+
+}
+
+if (
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    !sessionStorage.getItem("visited")
+) {
+    sessionStorage.setItem("visited", "true");
+
+    nameElement.textContent = "";
+    menu.style.visibility = "hidden";
+
+    setTimeout(typeWriter, 400);
+
+} else {
+    nameElement.textContent = title;
+    menu.style.visibility = "visible";
+}
+
+</script>
+
+</body>
+</html>
