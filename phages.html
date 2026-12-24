@@ -65,7 +65,6 @@ input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}#seek{disp
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 
-/* Compact terminal display */
 main{width:90%;max-width:1300px;padding:0;margin:28px auto 40px}
 nav{margin-bottom:14px;flex-wrap:wrap}a:hover,a:focus-visible{color:#000;background:var(--green)}
 .intro{padding-bottom:18px;margin-bottom:16px}.intro h1{margin:0;font-size:15px;max-width:none;line-height:1.6}
@@ -84,7 +83,7 @@ nav{margin-bottom:14px;flex-wrap:wrap}a:hover,a:focus-visible{color:#000;backgro
 @media(max-width:850px){.dashboard{grid-template-columns:1fr;gap:12px}.microscope{height:290px}#metrics{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.interpret{margin-top:12px}.inspector-title h3{margin-bottom:3px}}
 @media(max-width:520px){main{margin-top:18px}.intro h1{font-size:14px}.scenarios{gap:4px 16px}.scenario{font-size:.82rem}.microscope{height:270px}#metrics{grid-template-columns:1fr}.scene-bottom{font-size:.6rem}#chart{height:225px}.timeline{gap:5px 12px}.transport{flex-wrap:wrap}.scrub{order:3;flex:0 0 100%}.speed-label{margin-left:auto}}
 
-/* Side-by-side chart and parameter controls */
+
 .analytics{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(265px,1fr);gap:26px;align-items:start}
 .parameters{margin:0;border:0;padding:0;min-width:0}
 .parameters h3{margin:0 0 8px;font-size:.77rem;letter-spacing:.035em}
@@ -103,9 +102,9 @@ nav{margin-bottom:14px;flex-wrap:wrap}a:hover,a:focus-visible{color:#000;backgro
 <section class="lab" aria-label="Interactive ecological model">
 <div class="scenarios" role="group" aria-label="Simulation scenarios"><button class="scenario active" data-preset="default" title="Antibiotics, then FVT" aria-label="Phage transplant: Antibiotics, then FVT">[Phage transplant]</button><button class="scenario" data-preset="noFVT" title="Antibiotics only" aria-label="Without transplant: Antibiotics only">[Without transplant]</button><button class="scenario" data-preset="strong" title="Higher pathogen adsorption by resident phages" aria-label="Resident suppression: Higher pathogen adsorption by resident phages">[Resident suppression]</button><button class="scenario" data-preset="weak" title="Low pathogen adsorption" aria-label="Weak targeting: Low pathogen adsorption">[Weak targeting]</button></div>
 <div class="dashboard"><div class="microscope">
-<div class="scene-head"><div class="scene-id"><span id="phase">INITIAL CONDITIONS</span></div><span class="time">t = <b id="time">0</b></span></div>
+<div class="scene-head"><div class="scene-id"><span id="phase">INITIAL CONDITION</span></div><span class="time">t = <b id="time">0</b></span></div>
 <canvas id="world" aria-label="Illustrative microscopic animation of the bacteria, pathogen and phage densities from the model"></canvas>
-<div class="scene-bottom">Illustrative particles · abundance follows model density</div></div>
+<div class="scene-bottom"></div></div>
 <aside class="inspector"><div class="inspector-title"><h3>Population densities</h3><span>model units</span></div>
 <div id="metrics"></div><div class="interpret"><h3 id="outcome">Initial community</h3><p id="note">Resident bacteria support a standing population of phages.</p></div></aside></div>
 <div class="transport"><button id="restart" class="icon-btn" title="Restart" aria-label="Restart">↺</button><button id="play" class="play-btn" aria-label="Play simulation">▶ <span>Play</span></button><div class="scrub"><input id="seek" type="range" min="0" max="6000" step="1" value="0" aria-label="Simulation time"><div class="tick-labels"><span>0</span><span id="midtime">3,000</span><span id="endtime">6,000</span></div></div><label class="speed-label"><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
