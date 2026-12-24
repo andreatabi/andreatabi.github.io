@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling | Andrea Tabi</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Michroma&family=Share+Tech+Mono&display=swap');
+:root{color-scheme:dark;--green:#94d5ad;--muted:#89aa97;--line:#344b3d;--gold:#dcc18c;--violet:#b8a8e9;--bg:#000}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#000;color:var(--green);font:14px/1.6 "IBM Plex Mono",monospace}
+main{max-width:1220px;margin:auto;padding:28px 30px 60px}
+a {color: #94d5ad;text-decoration: none;font-family: "Share Tech Mono", monospace;font-size: 14px;letter-spacing: 0.4px;}
+nav {display: flex;gap: 20px;margin: 0;}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Michroma,sans-serif;font-weight:400}
+h1{font-size:15px;letter-spacing:1.6px}
+h2{font-size:clamp(16px,2.4vw,20px)}h3{font-size:14px;font-weight:500;letter-spacing:.3px}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:20px}header 
+nav{display:flex;gap:18px;margin:9px 0 0;font-size:12px}header 
+p{font-size:13px;color:var(--muted);margin:7px 0}
+.paper{margin-bottom:20px}
+.paper p{font-size:13px;color:var(--muted);margin-top:5px}
+.lab{display:grid;grid-template-columns:280px minmax(0,1fr);gap:30px}
+.controls{border-right:1px solid var(--line);padding-right:25px}
+.control{margin:17px 0}
+.control label{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.control output{color:var(--gold);font-variant-numeric:tabular-nums}
+.control small,.hint{display:block;color:var(--muted);font-size:11px;line-height:1.55}
+.control input{display:block;width:100%;margin:12px 0 4px;accent-color:var(--green);height:3px;appearance:none;background:var(--line);cursor:pointer}
+.control input::-webkit-slider-thumb{appearance:none;width:9px;height:15px;background:var(--green);border:0}
+.control input::-moz-range-thumb{width:9px;height:15px;background:var(--green);border:0;border-radius:0}select,button{font:inherit;color:var(--green);background:#000;border:1px solid var(--line);border-radius:0;padding:7px 10px;cursor:pointer}select{width:100%;margin-top:8px}button:hover,button:focus-visible{background:var(--green);color:#000}button:disabled{opacity:.5;cursor:wait}button.secondary{border:0;padding:4px 0;text-align:left}button.secondary:hover{background:#000;text-decoration:underline;color:var(--green)}.presets{display:grid;grid-template-columns:1fr;gap:6px;margin:12px 0 18px}.presets button{text-align:left;font-size:12px}
+.control hr,.rule{border:0;border-top:1px solid var(--line);margin:18px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 0 17px;border-bottom:1px solid var(--line);margin-bottom:18px}.metric small{display:block;color:var(--muted);font-size:11px}
+.metric strong{display:block;font-size:clamp(17px,2.8vw,25px);font-weight:400;line-height:1.5}.metric.gold strong{color:var(--gold)}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}.chart{min-width:0;border-top:1px solid var(--line);padding-top:10px}.chart.wide{grid-column:1/-1}.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:9px;min-height:26px;flex-wrap:wrap}.chart-head small{color:var(--muted);font-size:11px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;min-height:21px}.legend span::before{content:"";display:inline-block;width:12px;height:2px;vertical-align:middle;background:var(--green);margin-right:5px}.legend .gold::before{background:var(--gold)}.legend .violet::before{background:var(--violet)}canvas{display:block;width:100%;height:220px}canvas.signal{height:185px}.chart .hint{margin-top:5px}.trail-controls{display:flex;align-items:center;gap:12px;margin:6px 0;color:var(--muted);font-size:12px}.trail-controls button{font-size:12px;padding:3px 8px}.ridge-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:30px 0 12px;border-top:1px solid var(--line);padding-top:18px}.ridge-head button{border-color:var(--green)}.ridge-head button:disabled{border-color:var(--line)}.ridge-result{color:var(--muted);font-size:12px;min-height:36px;margin-bottom:9px}
+.ridge-result strong{color:var(--gold);font-weight:500}.ridge-metrics{display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:5px 0 12px;margin-bottom:17px}.ridge-metrics span{color:var(--muted);font-size:11px}.ridge-metrics b{display:block;font-size:17px;color:var(--green);font-weight:400}.bar{height:9px;background:var(--green);position:relative;margin:10px 0}.bar span{display:block;position:absolute;right:0;height:100%;background:var(--gold)}.partition{margin:8px 0 18px}.partition .legend{justify-content:space-between}details{border-top:1px solid var(--line);margin-top:26px;padding-top:12px;color:var(--muted);font-size:12px}summary{cursor:pointer;color:var(--green)}details p{margin:8px 0;max-width:92ch}.formula{font-size:13px;color:var(--green)}.error{color:#ff9797}.footer{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:12px;color:var(--muted)}@media(max-width:850px){.lab{grid-template-columns:220px minmax(0,1fr);gap:18px}.controls{padding-right:16px}.chart-grid{grid-template-columns:1fr}.chart.wide{grid-column:auto}.metrics{grid-template-columns:1fr 1fr}}@media(max-width:620px){main{padding:22px 16px 40px}.lab{display:block}.controls{border-right:none;border-bottom:1px solid var(--line);padding:0 0 18px;margin-bottom:20px}.presets{grid-template-columns:1fr 1fr}.control{margin:15px 0}.metrics{grid-template-columns:repeat(2,1fr)}canvas{height:210px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+details p {max-width: 90ch;margin: 12px 0;line-height: 1.7;}
+details h3 {color: var(--green);font-size: 12px;font-weight: 400;margin: 24px 0 10px;}
+details .formula {color: var(--green);line-height: 1.9;margin: 15px 0;}
+main{width:90%;max-width:1300px;padding:0;margin:28px auto 40px}
+header{margin-bottom:20px;padding:0 0 18px}header nav{margin:0 0 14px;gap:20px;flex-wrap:wrap}header h1{font-size:15px;line-height:1.6;letter-spacing:0}
+a:hover,a:focus-visible{color:#000;background:var(--green)}
+.lab{grid-template-columns:minmax(0,2.1fr) minmax(265px,1fr);gap:26px;align-items:start}
+.results,.controls{min-width:0}.controls{border:0;padding:0;margin:0}
+.controls h3,.ridge-head h2{font:400 12px Michroma,sans-serif;letter-spacing:.045em;text-transform:uppercase}
+.control{margin:12px 0}.control label{font-size:12px}.control input{margin:8px 0 5px}.control small{font-size:11px}
+.presets{display:flex;flex-wrap:wrap;gap:4px 12px;margin:12px 0}.presets button,#csv,.trail-controls button,.ridge-head button,#applyRidge{border:0;padding:3px 0;font:400 13px "Share Tech Mono",monospace;text-align:left}
+.metrics{gap:12px;border:0;margin:0;padding:0 0 10px}.metric small{font-size:11px;line-height:1.4}.metric strong{font-size:clamp(17px,2.3vw,24px)}
+.partition{margin:0 0 14px}.bar{height:5px;margin:5px 0}.partition .legend{min-height:0}
+.chart-grid{gap:20px 26px}.chart{border:0;padding:0}.chart-head{min-height:0;margin-bottom:3px}.chart-head h3{font-size:13px;font-weight:400}.legend{min-height:0;margin-bottom:4px}
+canvas{height:245px}canvas.signal{height:210px}
+.secondary-results{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.ridge-head{margin:24px 0 4px;padding-top:16px}.ridge-result{min-height:0;margin:0 0 7px}.ridge-metrics{border:0;gap:18px;margin:6px 0 12px;padding:0}
+.footer{font-size:11px;color:#739c80;margin-top:40px;padding-top:15px}
+.three-columns {grid-template-columns: repeat(3, minmax(0, 1fr));}
+.three-columns .chart.wide {grid-column: auto;}
+@media (max-width: 850px) {.three-columns {grid-template-columns: 1fr;}}
+@media(max-width:850px){.lab{grid-template-columns:1fr;gap:18px}.controls{border-top:1px solid var(--line);padding-top:14px}.chart-grid{grid-template-columns:1fr}.chart.wide{grid-column:auto}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){main{margin-top:18px}.lab{display:grid}.controls{margin:0}header h1{font-size:14px}canvas{height:220px}canvas.signal{height:190px}}
+/* Compact legends; bottom-align canvases within each plot row. */
+.legend span::before{width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.three-columns .chart{display:flex;flex-direction:column}
+.three-columns .chart canvas{flex:none;margin-top:auto}
+.three-columns .chart .legend{min-height:0;gap:6px 12px}
+</style></head>
+<body><main>
+<header><nav aria-label="Archive navigation"><a href="index.html">[home]</a><a href="research.html">[research]</a><a href="projects.html">[projects]</a></nav><h1>Information neutrality generates robust biological scaling in stochastic systems</h1></header>
+<div class="lab">
+<section class="results" aria-label="Numerical model results">
+<div class="metrics" aria-live="polite"><div class="metric"><small>Stochastic / maintenance · R</small><strong id="R"></strong></div><div class="metric gold"><small>Stochastic fraction · f</small><strong id="f"></strong></div><div class="metric"><small>Local scaling exponent · β</small><strong id="beta"></strong></div><div class="metric"><small>Normalized variance · C</small><strong id="C"></strong></div></div>
+<div class="partition"><div class="bar" aria-label="Energetic partitioning"><span id="part"></span></div><div class="legend"><span id="maintText">Maintenance</span><span class="gold" id="stochText">Stochastic activity</span></div></div>
+<div class="chart-grid primary-plot">
+<section class="chart wide"><div class="chart-head"><h3>Metabolic fluctuations</h3><small id="sampleNote"></small></div><canvas class="signal" id="signal" role="img" aria-label="Simulated time series of log metabolic returns"></canvas><div class="trail-controls"><button id="play">[play]</button><button id="sample">[new realization]</button><span id="seedText"></span></div></section>
+</div></section><aside class="controls">
+<h3>Model parameters</h3>
+<div class="control"><label for="n">log₁₀(N) <output id="nOut"></output></label><input id="n" type="range" min="10" max="16" step="1" value="13"></div>
+<div class="control"><label for="a">α <output id="aOut"></output></label><input id="a" type="range" min="1" max="2" step="any" value="1.77149702848"><small>Correlation · independent (1) to synchronized (2)</small></div>
+<div class="control"><label for="p">log₁₀(φ) <output id="pOut"></output></label><input id="p" type="range" min="-7" max="0" step="any" value="-6.1067159500947"><small>Effective amplitude</small></div>
+
+<div class="presets"><button id="independent">[independent cells]</button><button id="sync">[synchronized cells]</button><button id="figure" title="Original R input 10⁻⁴; effective φ = 2.236 × 10⁻⁵">[figure 2 · converted φ]</button><button id="neutral">[use KL minimum]</button><button id="reset">[reset parameters]</button></div>
+<button id="csv">[export data]</button>
+</aside></div>
+<section class="results secondary-results" aria-label="Additional model plots"><div class="chart-grid three-columns">
+<section class="chart"><div class="chart-head"><h3>Information neutrality</h3><small id="minimumText"></small></div><div class="legend"><span class="gold">Minimum</span><span class="violet">Selected α</span></div><canvas id="kl" role="img" aria-label="KL divergence against correlation exponent with the minimum marked"></canvas></section>
+<section class="chart"><div class="chart-head"><h3>Expected metabolic scaling</h3></div><div class="legend"><span class="gold">Selected N</span></div><canvas id="scaling" role="img" aria-label="Log expected metabolism against log cell number"></canvas></section>
+<section class="chart"><div class="chart-head"><h3>Fisher information</h3></div><div class="legend"><span class="gold">KL minimum</span></div><canvas id="fisher" role="img" aria-label="Fisher information for the correlation exponent"></canvas></section>
+</div>
+<div class="ridge-head"><h2>STRUCTURAL RIDGE</h2><button id="find">[find ridge]</button></div>
+<p class="ridge-result" id="ridgeStatus" role="status">Sweep φ to maximize the KL-selected α.</p>
+<div class="ridge-metrics" id="ridgeMetrics" hidden><span>φ*<b id="rPhi"></b></span><span>α*<b id="rA"></b></span><span>R*<b id="rR"></b></span><span>f*<b id="rf"></b></span><span>β*<b id="rb"></b></span><button id="applyRidge">[use ridge]</button></div>
+<div class="chart-grid three-columns">
+<section class="chart"><div class="chart-head"><h3>Information-neutral valley</h3></div><div class="legend"><span class="gold">Ridge</span></div><canvas id="valley" role="img" aria-label="Information-neutral valley across fluctuation amplitude"></canvas></section>
+<section class="chart"><div class="chart-head"><h3>Energetic trade-off</h3></div><div class="legend"><span>Pareto front</span><span class="violet">Dominated states</span><span class="gold">Ridge</span></div><canvas id="trade" role="img" aria-label="Normalized collective variance against stochastic expenditure"></canvas></section>
+<section class="chart wide"><div class="chart-head"><h3>Selected scaling across organism sizes</h3></div><canvas id="reference" role="img" aria-label="Selected optimal scaling exponent across seven organism sizes"></canvas></section>
+</div>
+</section>
+<details>
+    <summary>About the model</summary>
+    <p>Living organisms exhibit robust scaling relationships between body size and various biological functions. How such regularities emerge 
+      from microscopic cellular and biochemical processes remains a fundamental question in biology.</p>
+    <p>This theoretical framework combining stochastic cellular dynamics and information theory identifies a 
+      regime in which the energetic contribution of collective cellular fluctuations is balanced against the maintenance requirements  of the organism.</p>
+    <p>This regime is characterized by an approximately constant partitioning of metabolic expenditure across organism sizes, with around one-fifth associated with stochastic cellular activity. 
+      This energetic partitioning gives rise to near-linear metabolic scaling and remains robust under temporal averaging.</p>
+
+    <h3>Model equations</h3>
+
+    <p class="formula">
+        E[B] = B<sub>c</sub>N + γφN<sup>α/2</sup><br>
+        R = (γφ/B<sub>c</sub>)N<sup>α/2−1</sup><br>
+        f = R/(1+R)<br>
+        β = (1 + αR/2)/(1+R) = 1−(1−α/2)f<br>
+        C = N<sup>α−2</sup>
+    </p>
+
+    <p>N denotes the number of cells, α the correlation exponent, φ the effective fluctuation amplitude, R the ratio of stochastic 
+      to maintenance expenditure, f the stochastic fraction, β the local metabolic scaling exponent, and C the normalized variance.</p>
+
+    <p class="formula">
+        B<sub>c</sub> = 1.08 × 10<sup>−7</sup> 
+        J h<sup>−1</sup> cell<sup>−1</sup><br>
+        γ = 1 J h<sup>−1</sup> cell<sup>−1</sup>
+    </p>
+
+    <h3>Stochastic dynamics</h3>
+
+    <p class="formula">
+        B<sub>t</sub> = B<sub>c</sub>N(1 + RZ<sub>t</sub>)<br>
+        Z<sub>t</sub> ~ Exp(1)<br>
+        r<sub>t</sub> = ln(B<sub>t+1</sub>/B<sub>t</sub>)
+    </p>
+    <p> Metabolic observations are independently simulated. Successive log returns share an observation.</p>
+    <p>Although the identified regime represents a theoretical optimum rather than an empirically established physiological optimum, it provides experimentally testable predictions.
+      These findings illustrate how robust biological patterns can emerge from stochastic microscopic processes.</p>
+
+</details>
+<footer class="footer">&copy; 2026 Andrea Tabi</footer>
+</main>
+<script id="model-engine">
+const ScalingModel=(()=>{
+const BC=3e-11*3600, GAMMA=1, LOG_PHI_MIN=-7, LOG_PHI_MAX=0, RIDGE_STEPS=100, PHI_STEP=(LOG_PHI_MAX-LOG_PHI_MIN)/RIDGE_STEPS, ALPHAS=Array.from({length:100},(_,i)=>1+i/99);
+const ratio=(N,a,phi)=>GAMMA*phi/BC*Math.pow(N,a/2-1);
+const metrics=(N,a,phi)=>{const R=ratio(N,a,phi), f=R/(1+R);return {a,phi,R,f,beta:1-(1-a/2)*f,C:Math.pow(N,a-2)}};
+function density(r,R){
+ r=Math.abs(r);
+ const u=Math.exp(r),x=Math.expm1(r)/R;
+ return Math.exp(r+Math.log1p((1+u)/R)-2*Math.log1p(u)-x);
+}
+function quad(N,phi,n=1400){
+ const lo=Math.log(Math.min(ratio(N,1,phi),1))-18,
+ hi=Math.log(35),h=(hi-lo)/(n-1),r=new Float64Array(n),w=new Float64Array(n);
+ for(let i=0;i<n;i++){r[i]=Math.exp(lo+i*h);w[i]=h*(i===0||i===n-1?.5:1)}
+ return {r,w,n}
+}
+function normalizeDensity(R,g){
+ const p=new Float64Array(g.n);let mass=0;
+ for(let i=0;i<g.n;i++){const v=2*g.r[i]*density(g.r[i],R);p[i]=v;mass+=g.w[i]*v}
+ if(!Number.isFinite(mass)||Math.abs(mass-1)>1e-4)throw Error('Density quadrature did not normalize: '+mass);
+ for(let i=0;i<g.n;i++)p[i]/=mass;
+ return p;
+}
+function golden(fn,lo,hi,maximize=false,tol=1e-7){
+ const s=(Math.sqrt(5)-1)/2;let x1=hi-s*(hi-lo),x2=lo+s*(hi-lo),y1=fn(x1),y2=fn(x2);
+ const better=(a,b)=>maximize?a>b:a<b;
+ for(let i=0;i<70&&hi-lo>tol;i++){if(better(y1,y2)){hi=x2;x2=x1;y2=y1;x1=hi-s*(hi-lo);y1=fn(x1)}else{lo=x1;x1=x2;y1=y2;x2=lo+s*(hi-lo);y2=fn(x2)}}
+ return better(y1,y2)?{x:x1,y:y1}:{x:x2,y:y2}
+}
+function curve(N,phi,n=1400){
+ const g=quad(N,phi,n),P=ALPHAS.map(a=>normalizeDensity(ratio(N,a,phi),g)), pool=new Float64Array(n);
+ for(const p of P)for(let i=0;i<n;i++)pool[i]+=p[i]/P.length;
+ const lp=pool.map(p=>Math.log(Math.max(p,1e-300)));
+ function kl(p){let val=0;for(let i=0;i<n;i++)if(p[i]>0)val+=g.w[i]*p[i]*(Math.log(Math.max(p[i],1e-300))-lp[i]);return val/Math.LN2}
+ const ds=P.map(kl),i=ds.indexOf(Math.min(...ds));
+ const opt=golden(a=>kl(normalizeDensity(ratio(N,a,phi),g)),ALPHAS[Math.max(0,i-1)],ALPHAS[Math.min(99,i+1)]);
+ const a=opt.y<ds[i]?opt.x:ALPHAS[i];
+ return {valueAt:a=>kl(normalizeDensity(ratio(N,a,phi),g)),points:ALPHAS.map((a,i)=>[a,ds[i]]),minimum:{...metrics(N,a,phi),D:Math.min(opt.y,ds[i])}}
+}
+function ridge(N,onProgress,n=1000){
+ const rows=[];
+ for(let i=0;i<=100;i++){rows.push(curve(N,10**(LOG_PHI_MIN+i*PHI_STEP),n).minimum);if(onProgress&&i%5===0)onProgress(i)}
+ let best=rows.reduce((a,b)=>b.a>a.a?b:a),i=rows.indexOf(best);
+ const opt=golden(lp=>curve(N,10**lp,n).minimum.a,LOG_PHI_MIN+Math.max(0,i-1)*PHI_STEP,LOG_PHI_MIN+Math.min(RIDGE_STEPS,i+1)*PHI_STEP,true,1e-5);
+ const candidate=curve(N,10**opt.x,2800).minimum;
+ const gridBest=curve(N,best.phi,2800).minimum;
+ best=candidate.a>gridBest.a?candidate:gridBest;
+ return {rows,best,boundary:Math.abs(Math.log10(best.phi)-LOG_PHI_MIN)<1e-5||Math.abs(Math.log10(best.phi)-LOG_PHI_MAX)<1e-5}
+}
+function fisher(N,a,phi){
+ const R=ratio(N,a,phi),g=quad(N,phi,1400);let v=0;
+ for(let i=0;i<g.n;i++){const r=g.r[i],u=Math.exp(r),x=Math.expm1(r)/R,score=Math.log(N)/2*(x-(1+u)/(1+u+R));v+=g.w[i]*2*r*density(r,R)*score**2}
+ return v
+}
+return {BC,GAMMA,LOG_PHI_MIN,LOG_PHI_MAX,RIDGE_STEPS,PHI_STEP,ALPHAS,ratio,metrics,density,curve,ridge,fisher,quad,normalizeDensity,golden}
+})();
+if(typeof module!=='undefined')module.exports=ScalingModel;
+</script>
+<script>
+const M=ScalingModel, $=id=>document.getElementById(id), GREEN='#94d5ad', GOLD='#dcc18c', VIOLET='#b8a8e9', MUTED='#89aa97', LINE='#344b3d';
+const REF=[{"logN":10,"a":1.7021119871389436,"phi":7.879214705053335e-07,"R":0.23638456488913986,"f":0.19119016170372138,"beta":0.9715233713257472,"C":0.00104983215711703,"D":1.1238450188372942},{"logN":11,"a":1.7292122040506719,"phi":7.891742410742102e-07,"R":0.23681885013187193,"f":0.19147415978226873,"beta":0.974075567145655,"C":0.0010503504952701658,"D":1.259907941620123},{"logN":12,"a":1.7520726012887298,"phi":7.868426057622903e-07,"R":0.23708262121178397,"f":0.19164655387329727,"beta":0.9762427842131071,"C":0.0010589396634513438,"D":1.384918698980687},{"logN":13,"a":1.771497028484575,"phi":7.821391947518058e-07,"R":0.2369141386960544,"f":0.19153644645521434,"beta":0.9781166764157392,"C":0.0010701911871273011,"D":1.5003626386381483},{"logN":14,"a":1.7881701785904918,"phi":7.777861849539975e-07,"R":0.23693418177204115,"f":0.1915495466643241,"beta":0.979712046869512,"C":0.0010823868323593217,"D":1.6072294038823298},{"logN":15,"a":1.8026272030687076,"phi":7.736257442004239e-07,"R":0.23703429233348716,"f":0.19161497284473503,"beta":0.9810902084378605,"C":0.0010949846876989512,"D":1.7067009175363217},{"logN":16,"a":1.815279256846468,"phi":7.693071696267511e-07,"R":0.23708827627982662,"f":0.1916502490774537,"beta":0.9822991117824266,"C":0.0011078172148268543,"D":1.799778185079643}];
+let ridgeGeneration=0;
+let st,km=null,rv=null,worker=null,timeout,seed=1,signal=[],visible=180,playing=false,anim=0;
+const fmt=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—', sci=x=>x===0?'0':x.toExponential(2), nfmt=x=>Math.abs(x)>=1000||Math.abs(x)>0&&Math.abs(x)<.01?sci(x):Number(x.toPrecision(3)).toString();
+function read(){return {N:10**+$('n').value,logN:+$('n').value,a:+$('a').value,phi:10**+$('p').value}}
+function set(vals){if(vals.logN!==undefined)$('n').value=vals.logN;if(vals.a!==undefined)$('a').value=vals.a;if(vals.phi!==undefined)$('p').value=Math.log10(vals.phi);update()}
+function rng(s){return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function makeSignal(){const random=rng(seed),m=M.metrics(st.N,st.a,st.phi),obs=[],len=181;
+ for(let j=0;j<len;j++){const z=-Math.log(Math.max(1e-12,1-random()));obs.push(Math.log1p(m.R*z))}
+ signal=obs.slice(1).map((v,i)=>[i+1,v-obs[i]]);visible=180;$('seedText').textContent='seed '+seed;$('sampleNote').textContent='r = ln(Bnext/B)';drawSignal()
+}
+function draw(id,series,o={}){
+ const c=$(id);if(!c)return;const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,2);
+ c.width=w*dpr;c.height=h*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const l=80,r=w-12,t=12,b=h-39;let pts=series.flatMap(s=>s.p).filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1]));
+ ctx.font='11px "IBM Plex Mono", monospace';if(!pts.length){ctx.fillStyle=MUTED;ctx.textAlign='center';ctx.fillText('Run ridge calculation',w/2,h/2);return}
+ let xmin=o.xmin??Math.min(...pts.map(p=>p[0])),xmax=o.xmax??Math.max(...pts.map(p=>p[0])),ymin=o.ymin??Math.min(...pts.map(p=>p[1])),ymax=o.ymax??Math.max(...pts.map(p=>p[1]));
+ if(xmin===xmax)xmax=xmin+1;if(ymin===ymax)ymax=ymin+1;
+ let X=x=>l+(x-xmin)/(xmax-xmin)*(r-l),Y=y=>b-(y-ymin)/(ymax-ymin)*(b-t);
+ ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,b);ctx.lineTo(r,b);ctx.stroke();ctx.fillStyle=MUTED;
+ for(let i=0;i<=4;i++){let y=ymin+(ymax-ymin)*i/4,py=Y(y);ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(l,py);ctx.lineTo(r,py);ctx.stroke();ctx.globalAlpha=1;ctx.textAlign='right';ctx.fillText((o.yfmt||nfmt)(y),l-6,py+4)}
+ for(let i=0;i<=4;i++){let x=xmin+(xmax-xmin)*i/4,px=X(x);ctx.textAlign=i===0?'left':i===4?'right':'center';ctx.fillText((o.xfmt||nfmt)(x),px,b+15)}
+ ctx.textAlign='center';ctx.fillText(o.xlabel||'',(l+r)/2,h-5); ctx.save();ctx.translate(12, (t+b)/2);ctx.rotate(-Math.PI/2);
+ ctx.textAlign = 'center';ctx.textBaseline = 'middle';ctx.fillText(o.ylabel || '', 0, 0);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.rect(l-1,t-1,r-l+2,b-t+2);ctx.clip();
+ for(let s of series){ctx.strokeStyle=s.color||GREEN;ctx.fillStyle=s.color||GREEN;ctx.lineWidth=s.width||1.6;ctx.setLineDash(s.dash||[]);ctx.beginPath();let started=false;for(let p of s.p){if(!Number.isFinite(p[0])||!Number.isFinite(p[1])){started=false;continue}if(!started){ctx.moveTo(X(p[0]),Y(p[1]));started=true}else ctx.lineTo(X(p[0]),Y(p[1]))}if(!s.pointOnly)ctx.stroke();ctx.setLineDash([]);if(s.dots||s.pointOnly)for(let p of s.p){ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),s.size||3,0,Math.PI*2);ctx.fill()}}
+ ctx.restore()
+}
+function drawSignal(){if(!signal.length)return;const lim=Math.max(...signal.map(p=>Math.abs(p[1])),1e-9)*1.12;draw('signal',[{p:[[1,0],[180,0]],color:LINE,dash:[4,4]},{p:signal.slice(0,Math.max(1,visible)),color:GREEN,width:1.3}],{xmin:1,xmax:180,ymin:-lim,ymax:lim,xlabel:'Observation',ylabel:'r'})}
+function updateMetrics(){const m=M.metrics(st.N,st.a,st.phi);$('nOut').textContent=st.logN;$('aOut').textContent=fmt(st.a,4);$('pOut').textContent=Math.log10(st.phi).toFixed(3);
+ $('R').textContent=nfmt(m.R);$('f').textContent=fmt(100*m.f,2)+'%';$('beta').textContent=fmt(m.beta,4);$('C').textContent=sci(m.C);$('part').style.width=(100*m.f)+'%';$('maintText').textContent='Maintenance '+fmt(100*(1-m.f),1)+'%';$('stochText').textContent='Stochastic '+fmt(100*m.f,1)+'%';
+ $('scaling').dataset.ready='1';const sp=Array.from({length:121},(_,i)=>{let x=10+i/20,N=10**x;return [x,Math.log10(M.BC*N*(1+M.ratio(N,st.a,st.phi)))]});draw('scaling',[{p:sp},{p:[[st.logN,Math.log10(M.BC*st.N*(1+m.R))]],color:GOLD,pointOnly:true,size:4}],{xmin:10,xmax:16,xlabel:'log₁₀(N)',ylabel:'log₁₀ E[B] (J/h)',yfmt:x=>fmt(x,1)});
+}
+function drawKL(){if(!km)return;let p=km.points,near=[st.a,km.valueAt(st.a)];draw('kl',[{p},{p:[[km.minimum.a,km.minimum.D]],color:GOLD,pointOnly:true,size:4},{p:[near],color:VIOLET,pointOnly:true}],{xmin:1,xmax:2,ymin:0,xlabel:'α',ylabel: 'KL divergence (bits)',xfmt:x=>fmt(x,2)});$('minimumText').textContent='αmin = '+fmt(km.minimum.a,4);const f=M.ALPHAS.map(a=>[a,M.fisher(st.N,a,st.phi)]);draw('fisher',[{p:f},{p:[[km.minimum.a,M.fisher(st.N,km.minimum.a,st.phi)]],color:GOLD,pointOnly:true,size:4}],{xmin:1,xmax:2,ymin:0,xlabel:'α', ylabel:'Fisher information',xfmt:x=>fmt(x,2)})}
+function computeCurve(){try{km=M.curve(st.N,st.phi,2800);drawKL();$('neutral').disabled=false}catch(e){$('minimumText').textContent=e.message;$('neutral').disabled=true}}
+function drawReference(){draw('reference',[{p:REF.map(x=>[x.logN,x.beta]),dots:true}],{xmin:10,xmax:16,ymin:.965,ymax:.985,xlabel:'log₁₀(N)',ylabel:'β*',yfmt:x=>fmt(x,3)})}
+function drawRidge(){if(!rv){draw('valley',[]);draw('trade',[]);return}const {best,rows}=rv;draw('valley',[{p:rows.map(x=>[Math.log10(x.phi),x.a])},{p:[[Math.log10(best.phi),best.a]],color:GOLD,pointOnly:true,size:4}],{xmin:M.LOG_PHI_MIN,xmax:M.LOG_PHI_MAX,xlabel:'log₁₀(φ)',ylabel:'αmin',xfmt:x=>fmt(x,1),yfmt:x=>fmt(x,3)});
+ const all=[...rows,best].sort((a,b)=>a.f-b.f),pareto=all.filter(x=>!all.some(y=>y.f<=x.f&&y.C>=x.C&&(y.f<x.f||y.C>x.C))),dominated=all.filter(x=>!pareto.includes(x));draw('trade',[{p:[best,...dominated].sort((a,b)=>a.f-b.f).map(x=>[x.f,x.C]),color:VIOLET,dash:[4,4]},{p:pareto.map(x=>[x.f,x.C])},{p:[[best.f,best.C]],color:GOLD,pointOnly:true,size:4}],{xmin:0,xmax:1,ymin:0,xlabel:'Stochastic fraction f',ylabel:'C'});
+ $('ridgeMetrics').hidden=false;for(const [id,v] of Object.entries({rPhi:sci(best.phi),rA:fmt(best.a,4),rR:fmt(best.R,4),rf:fmt(best.f*100,2)+'%',rb:fmt(best.beta,4)}))$(id).textContent=v}
+function cancelRidge(){ridgeGeneration++;if(worker){worker.terminate();worker=null}$('find').disabled=false;rv=null;$('ridgeMetrics').hidden=true;$('ridgeStatus').textContent='Sweep φ to maximize the KL-selected α.';drawRidge()}
+function update(){const next=read(),changed=!st||next.N!==st.N;st=next;if(changed)cancelRidge();playing=false;cancelAnimationFrame(anim);$('play').textContent='[play]';updateMetrics();makeSignal();clearTimeout(timeout);$('neutral').disabled=true;timeout=setTimeout(computeCurve,65)}
+function findRidge(){const generation=++ridgeGeneration, params={N:st.N};if(worker)worker.terminate();$('find').disabled=true;$('ridgeStatus').textContent='Sweeping fluctuation amplitude… 0%';let script=$('model-engine').textContent+'\nself.onmessage=e=>{try{const r=ScalingModel.ridge(e.data.N,p=>self.postMessage({progress:p}));self.postMessage({result:r})}catch(err){self.postMessage({error:err.message})}}';
+ function done(r){if(generation!==ridgeGeneration)return;rv=r;$('find').disabled=false;$('ridgeStatus').textContent='Ridge calculated for N = 10^'+st.logN+(rv.boundary?' · φ grid boundary.':'.');drawRidge()}
+ function failure(msg){if(generation!==ridgeGeneration)return;$('find').disabled=false;$('ridgeStatus').textContent='Ridge calculation failed: '+msg}
+ function fallback(){const rows=[];let i=0;
+ function step(){if(generation!==ridgeGeneration)return;try{for(let j=0;j<3&&i<=100;j++,i++)rows.push(M.curve(params.N,10**(M.LOG_PHI_MIN+i*M.PHI_STEP),1000).minimum);$('ridgeStatus').textContent='Sweeping fluctuation amplitude… '+Math.min(i,100)+'%';if(i<=100){setTimeout(step,0);return}let best=rows.reduce((a,b)=>b.a>a.a?b:a),j=rows.indexOf(best),opt=M.golden(lp=>M.curve(params.N,10**lp,1000).minimum.a,M.LOG_PHI_MIN+Math.max(0,j-1)*M.PHI_STEP,M.LOG_PHI_MIN+Math.min(M.RIDGE_STEPS,j+1)*M.PHI_STEP,true,1e-5),candidate=M.curve(params.N,10**opt.x,2800).minimum,grid=M.curve(params.N,best.phi,2800).minimum;best=candidate.a>grid.a?candidate:grid;done({rows,best,boundary:Math.abs(Math.log10(best.phi)-M.LOG_PHI_MIN)<1e-5||Math.abs(Math.log10(best.phi)-M.LOG_PHI_MAX)<1e-5})}catch(e){failure(e.message)}}setTimeout(step,0)}
+ try{const u=URL.createObjectURL(new Blob([script],{type:'text/javascript'}));worker=new Worker(u);URL.revokeObjectURL(u);worker.onmessage=e=>{if(e.data.progress!==undefined)$('ridgeStatus').textContent='Sweeping fluctuation amplitude… '+e.data.progress+'%';else{worker.terminate();worker=null;if(e.data.error)failure(e.data.error);else done(e.data.result)}};worker.onerror=e=>{if(generation!==ridgeGeneration)return;worker.terminate();worker=null;fallback()};worker.postMessage(params)}catch(e){fallback()}
+}
+['n','a','p'].forEach(id=>$(id).addEventListener('input',update));$('independent').onclick=()=>set({a:1});$('sync').onclick=()=>set({a:2});$('figure').onclick=()=>set({phi:2.23606797749979e-5});$('neutral').onclick=()=>{if(km)set({a:km.minimum.a})};$('reset').onclick=()=>{seed=1;set({logN:13,a:1.77149702848,phi:7.8213919475181e-07})};$('find').onclick=findRidge;$('applyRidge').onclick=()=>{if(rv)set({a:rv.best.a,phi:rv.best.phi})};
+$('sample').onclick=()=>{playing=false;cancelAnimationFrame(anim);$('play').textContent='[play]';seed++;makeSignal()};$('play').onclick=()=>{if(playing){playing=false;cancelAnimationFrame(anim);$('play').textContent='[play]';return}playing=true;if(visible>=180)visible=1;$('play').textContent='[pause]';let last=performance.now(),carry=0;function frame(now){carry+=(now-last)*.035;last=now;if(carry>=1){visible=Math.min(180,visible+Math.floor(carry));carry%=1;drawSignal()}if(playing&&visible<180)anim=requestAnimationFrame(frame);else{playing=false;$('play').textContent='[play]'}}anim=requestAnimationFrame(frame)};
+$('csv').onclick=()=>{let m=M.metrics(st.N,st.a,st.phi),rows=[['section','N','seed','alpha','phi','R','f','beta','C','KL_bits','observation','return'],['selected',st.N,seed,st.a,st.phi,m.R,m.f,m.beta,m.C,'','','']];if(km){for(let [a,D] of km.points){let q=M.metrics(st.N,a,st.phi);rows.push(['KL_curve',st.N,'',a,st.phi,q.R,q.f,q.beta,q.C,D,'',''])}}for(let [i,r] of signal)rows.push(['realization',st.N,seed,st.a,st.phi,m.R,m.f,m.beta,m.C,'',i,r]);if(rv){for(let q of [...rv.rows,rv.best])rows.push([q===rv.best?'ridge':'valley',st.N,'',q.a,q.phi,q.R,q.f,q.beta,q.C,q.D,'',''])}let url=URL.createObjectURL(new Blob([rows.map(x=>x.join(',')).join('\n')],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='scaling-model.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{updateMetrics();drawSignal();drawKL();drawRidge();drawReference()},100)});
+update();drawReference();findRidge();
+</script></body></html>
