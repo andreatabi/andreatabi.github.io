@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metabolic diversity</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Mono:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:dark;--green:#94d5ad;--muted:#89aa97;--line:#344b3d;--blue:#8ebbd5;--gold:#dcc18c;--coral:#e88c78}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#000;color:var(--green);font:14px/1.6 "IBM Plex Mono",monospace}
+main{max-width:1260px;margin:auto;padding:28px 30px 60px}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{background:var(--green);color:#000}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Michroma,sans-serif;font-weight:400}
+h1{font-size:15px;line-height:1.55}h2{font-size:17px}
+h3{font-size:14px;font-weight:500;letter-spacing:.3px}
+header{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:20px}header 
+p{font-size:12px;color:var(--muted);margin:8px 0}
+nav{display:flex;gap:18px;margin-top:12px;font-size:12px;flex-wrap:wrap}
+.lab{display:grid;grid-template-columns:255px minmax(0,1fr);gap:28px}.controls{border-right:1px solid var(--line);padding-right:22px}.control{margin:14px 0}.control label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.control output{color:var(--gold);font-variant-numeric:tabular-nums}.control small,.hint{display:block;color:var(--muted);font-size:11px;line-height:1.55}.control input[type=range]{display:block;width:100%;margin:12px 0 7px;accent-color:var(--green);height:3px;appearance:none;background:var(--line);cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;width:9px;height:15px;background:var(--green);border:0}input[type=range]::-moz-range-thumb{width:9px;height:15px;background:var(--green);border:0;border-radius:0}
+select,button{font:inherit;color:var(--green);background:#000;border:1px solid var(--line);border-radius:0;padding:7px 10px;cursor:pointer}select{width:100%;margin-top:7px;font-size:12px}button:hover,button:focus-visible{background:var(--green);color:#000}.presets{display:grid;gap:5px;margin:12px 0 18px}.presets button{text-align:left;font-size:12px}.rule{border:0;border-top:1px solid var(--line);margin:18px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:8px 0 17px;border-bottom:1px solid var(--line);margin-bottom:17px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:clamp(17px,2.8vw,25px);font-weight:400;font-variant-numeric:tabular-nums}.metric.blue strong{color:var(--blue)}.metric.gold strong{color:var(--gold)}.regime{font-size:12px;margin:0 0 12px;color:var(--muted)}.regime b{color:var(--green);font-weight:500}.scene-grid{display:grid;grid-template-columns:155px 1fr;gap:24px;align-items:stretch;border-top:1px solid var(--line);padding-top:12px;margin-bottom:24px}.scene{position:relative;min-height:320px}.scene canvas{height:320px!important}.scene-label{font-size:11px;color:var(--muted);margin-top:5px}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}.chart{min-width:0;border-top:1px solid var(--line);padding-top:10px}.chart.wide{grid-column:1/-1}.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:26px;flex-wrap:wrap}.chart-head small{color:var(--muted);font-size:11px}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;min-height:21px}.legend span::before{content:"";display:inline-block;width:12px;height:2px;vertical-align:middle;background:var(--green);margin-right:5px}.legend .blue::before{background:var(--blue)}.legend .coral::before{background:var(--coral)}.legend .gold::before{background:var(--gold)}.legend .gray::before{background:#748781}canvas{display:block;width:100%;height:230px}canvas#metabolism{height:280px}canvas#surface{height:260px;cursor:crosshair}.chart .hint{margin-top:5px}.transport{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0 12px}.transport button{font-size:12px;padding:5px 9px}.transport .time{font-size:12px;color:var(--muted)}
+details{border-top:1px solid var(--line);margin-top:23px;padding-top:12px;color:var(--muted);font-size:12px}summary{cursor:pointer;color:var(--green)}details p{margin:9px 0;max-width:95ch}.formula{font-size:13px;color:var(--green)}.footer{border-top:1px solid var(--line);margin-top:25px;padding-top:12px;font-size:11px;color:var(--muted)}@media(max-width:850px){.lab{grid-template-columns:210px minmax(0,1fr);gap:18px}.controls{padding-right:15px}.chart-grid{grid-template-columns:1fr}.chart.wide{grid-column:auto}.metrics{grid-template-columns:1fr 1fr}.scene-grid{grid-template-columns:110px 1fr;gap:12px}}@media(max-width:620px){main{padding:18px 15px 40px}.lab{display:block}.controls{border-right:0;border-bottom:1px solid var(--line);padding:0 0 16px;margin-bottom:18px}.presets{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.scene-grid{grid-template-columns:1fr}.scene canvas{height:180px!important}canvas{height:210px}}
+details p {max-width: 90ch; margin: 12px 0;line-height: 1.7;}
+details h3 {color: var(--green);font-size: 13px;font-weight: 400; margin: 24px 0 10px;}
+details .formula { color: var(--green);line-height: 1.9;margin: 15px 0;}
+
+.results{min-width:0}.visual{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}.visual>div{min-width:0}.visual canvas{height:235px}.metrics{grid-template-columns:repeat(4,1fr)}.metric strong{font-size:clamp(16px,2.1vw,25px)}.metric small{min-height:32px}.bar{height:9px;display:flex;margin:14px 0 9px;background:var(--line)}.bar div{height:100%;transition:width .12s}.partition{display:grid;gap:9px;margin:12px 0}.partition>div{display:flex;justify-content:space-between;font-size:12px;gap:10px}.dot{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--green)}.timeline{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;margin:10px 0 24px}.timeline input{width:100%;accent-color:var(--green);min-width:0}.timeline output{font-size:12px;color:var(--muted)}.status{font-size:11px;color:var(--muted);margin:7px 0;min-height:32px}.control input[type=number]{background:#000;color:var(--green);border:1px solid var(--line);width:100%;font:inherit;padding:5px;margin-top:8px}.chart canvas{height:235px}.chart.wide canvas{height:280px}.pstage{font-size:12px;color:var(--muted);margin:8px 0}.energyNote{font-size:11px;margin:8px 0;color:var(--muted)}.bigbutton{width:100%;border-color:var(--green)}.bigbutton:disabled,button:disabled{opacity:.5;cursor:default}.progress{height:3px;background:var(--line);margin-top:8px}.progress div{height:100%;background:var(--green);width:0}.statsline{font-size:12px;color:var(--muted);margin-top:6px}.speciesName{color:var(--gold)}.chart h3{margin-bottom:5px}.canvaskey{font-size:11px;color:var(--muted)}.chart .hint{min-height:30px}
+@media(max-width:850px){.metrics{grid-template-columns:1fr 1fr}.visual{grid-template-columns:1fr}.timeline{grid-template-columns:auto auto 1fr}.timeline output{grid-column:1/-1}.metric small{min-height:0}}
+/* Navigation and copyright consistent with the research pages. */
+header{margin-bottom:20px;padding:0 0 18px}
+header nav{margin:0 0 14px;gap:20px;flex-wrap:wrap}
+header nav a{font:400 14px "Share Tech Mono",monospace;letter-spacing:.4px}
+header h1{font-size:15px;line-height:1.6;letter-spacing:0}
+.footer{font-size:11px;color:#739c80;margin-top:40px;padding-top:15px}
+</style></head>
+<body><main>
+<header><nav aria-label="Archive navigation"><a href="index.html">[home]</a><a href="research.html">[research]</a><a href="projects.html">[projects]</a></nav>
+ <h1>Metabolic fluctuations explain allometric scaling diversity</h1> </header>
+<div class="lab"><aside class="controls">
+<h3>MODEL PARAMETERS</h3>
+<div class="control"><label for="species">Hypothetical species</label><select id="species"><option value="0">Mouse</option><option value="1">Cat</option><option value="2">Human</option><option value="3">Cow</option><option value="4">Elephant</option><option value="5">Whale</option></select><small id="speciesInfo"></small></div>
+<div class="control"><label for="years">Development time (years)</label><input id="years" type="number" min=".001" max="40" step="any" value=".0821917808219178"></div>
+<div class="control"><label for="gamma">Stochastic inefficiency γ <output id="gammaOut"></output></label><input id="gamma" type="range" min="0" max="4" step=".001" value=".1"><small>Energy dissipated per absolute jump</small></div>
+<div class="control"><label for="phi">Baseline fluctuation φ <output id="phiOut"></output></label><input id="phi" type="range" min="0" max="1" step=".01" value=".5"><small>Adult fluctuation floor</small></div>
+<div class="control"><label for="eta">Growth efficiency η <output id="etaOut"></output></label><input id="eta" type="range" min=".1" max="1" step=".01" value=".7"></div>
+<div class="control"><label for="cv">Individual variability (CV) <output id="cvOut"></output></label><input id="cv" type="range" min="0" max=".5" step=".01" value=".2"><small>Lognormal variation in carrying capacity</small></div>
+<div class="control"><label for="seed">Random seed</label><input id="seed" type="number" value="1985" min="0" max="4294967295" step="1"></div>
+<button class="bigbutton" id="run">[run simulation]</button><div class="progress" aria-hidden="true"><div id="progress"></div></div><p class="status" id="status" role="status">Initializing…</p>
+<div class="presets"><button id="realization">[new individual]</button><button id="noHeat">[γ = 0]</button><button id="noNoise">[φ = 0, γ = 0]</button><button id="reset">[reset parameters]</button><button id="export" disabled>[export trajectory]</button></div>
+<hr class="rule"><h3>CELLULAR CONSTANTS</h3><p class="hint">B꜀ = 1.08 × 10⁻⁷ J/h<br>E꜀ = 3.7 × 10⁻⁷ J<br>m꜀ = 10⁻¹² kg<br>θ = 2 · κₐ = 0.3</p>
+</aside>
+<section class="results">
+<div class="metrics"><div class="metric"><small>Ontogenetic exponent β</small><strong id="beta">—</strong></div><div class="metric gold"><small>Adult species exponent βₛ</small><strong id="betaS">—</strong></div><div class="metric"><small>Final mass (kg)</small><strong id="finalMass">—</strong></div><div class="metric blue"><small>Adult fluctuation σᵣ</small><strong id="sigma">—</strong></div></div>
+<div class="visual"><div><h3>Cell population</h3><canvas id="cells" role="img" aria-label="Illustrative population growth, dot count proportional to cell number"></canvas></div><div><h3>Energy budget</h3><p class="pstage" id="stage">—</p><div class="bar" aria-label="Relative energy partition"><div id="bmBar" style="background:var(--green)"></div><div id="bgBar" style="background:var(--blue)"></div><div id="hBar" style="background:var(--gold)"></div></div><div class="partition"><div><span><i class="dot"></i>Maintenance Bₘ</span><strong id="bmVal">—</strong></div><div><span><i class="dot" style="background:var(--blue)"></i>Growth Bɢ</span><strong id="bgVal">—</strong></div><div><span><i class="dot" style="background:var(--gold)"></i>Heat H</span><strong id="hVal">—</strong></div><div><span>Total metabolic rate (W)</span><strong id="bVal">—</strong></div><div><span>Body mass (kg)</span><strong id="massVal">—</strong></div><div><span>Cell count</span><strong id="nVal">—</strong></div></div><p class="energyNote">Instantaneous budget at the selected sample.</p></div></div>
+<div class="timeline"><button id="play" disabled>[play]</button><button id="rewind" disabled>[↺]</button><input id="time" aria-label="Playback position" type="range" min="0" max="1" value="0" step="1" disabled><output id="timeOut">—</output></div>
+<div class="chart-grid"><section class="chart"><h3>Ontogenetic growth</h3><div class="legend"><span>Body mass (kg)</span></div><canvas id="growth" role="img" aria-label="Mass trajectory with selected point"></canvas></section>
+<section class="chart"><h3>Analytical adult scaling</h3><div class="legend"><span>Expected βₛ</span><span class="gray">¾ reference</span></div><canvas id="adult" role="img" aria-label="Analytical species exponent across carrying capacities"></canvas></section>
+<section class="chart"><h3>Adult metabolic fluctuations</h3><div class="legend"><span>r = ln(Bₜ₊₁ / Bₜ)</span></div><canvas id="returns" role="img" aria-label="Last consecutive adult metabolic log returns"></canvas></section>
+<section class="chart"><h3>Fluctuation distribution</h3><div class="legend"><span>Histogram</span><span class="blue">Gaussian</span><span class="gold">Laplace</span></div><canvas id="hist" role="img" aria-label="Adult return density with fitted Gaussian and Laplace"></canvas></section>
+</div>
+</section></div>
+<details>
+    <summary>About the model</summary>
+
+    <p>The presented stochastic ontogenetic growth model (SOGM) incorporates fluctuations in cellular dynamics which propagate to
+       their associated metabolic costs. Total metabolic expenditure is partitioned into cellular maintenance, growth and heat
+       dissipation associated with stochastic cellular activity. </p>
+    <p>As the organism grows, the relative contributions of these processes change. Growth expenditure gradually declines as the
+        organism approaches its adult size, whereas maintenance and stochastic cellular activity persist during adulthood.</p>
+    <p>The model provides a mechanism for understanding how stochastic microscopic dynamics generate diversity
+        in metabolic scaling relationships across organisms. </p>
+    <h3>Stochastic cellular dynamics</h3>
+    <p class="formula">
+        ΔN = aN(1 − N/N<sub>max</sub>)Δt + J<br>
+        J ∼ Laplace(0, b√(Δt/2))<br>
+        b = √N [φ + (1 − φ)(1 − N/N<sub>max</sub>)²]</p>
+    <p>where N is the number of cells, N<sub>max</sub> is the cellular carrying capacity, a is the growth coefficient, J is the
+        stochastic jump, and φ is the fluctuation amplitude. </p>
+    <h3>Energetic partitioning</h3>
+    <p class="formula">
+        B = B<sub>m</sub> + B<sub>g</sub> + H<br>
+        B<sub>m</sub> = NB<sub>c</sub></p>
+    <p>Total metabolic rate B consists of maintenance expenditure B<sub>m</sub>, growth expenditure B<sub>g</sub>, and heat
+        dissipation H. B<sub>c</sub> represents the maintenance metabolic rate of an individual cell, while γ controls
+        the energetic cost associated with stochastic cellular increments.</p>
+    <h3>Ontogenetic growth</h3>
+    <p class="formula">
+        Δm = [(B − H)m<sub>c</sub>/E<sub>c</sub>
+        − mB<sub>c</sub>/E<sub>c</sub>]Δt</p>
+    <p>Body mass evolves according to the energy available for biosynthesis after accounting for cellular maintenance and
+        stochastic heat dissipation. E<sub>c</sub> is the energetic cost of producing a cell, and m<sub>c</sub> is individual cell mass.
+        Development begins at 1% of the sampled cellular carrying capacity. </p>
+    <p>Simulations extend to 1.5 times the development period, with adult metabolic fluctuations characterized using the final 10% of integration steps.
+        Metabolic rates are displayed in watts. The species presets represent hypothetical organisms with
+        different carrying capacities and developmental timescales, rather than empirical measurements.<p>
+    <h3>Metabolic scaling</h3>
+    <p class="formula">B ∝ m<sup>β</sup></p>
+    <p>The metabolic scaling exponent β is estimated from the relationship between adult metabolic rate and body mass. The analytical adult scaling exponent
+        β<sub>s</sub> instead describes the local scaling relationship across organisms of different mature sizes.</p>
+</details>
+<span id="aic" hidden></span>
+<footer class="footer">&copy; 2026 Andrea Tabi</footer>
+</main>
+<script id="model">
+// Port of SOGM from supplied functions.R. dt in hours, power in J/h internally.
+const Ontogeny=(()=>{
+const BC=1.08e-7, EC=3.7e-7, MC=1e-12, KNEG=.3;
+const species=[['Mouse',1e10,30/365],['Cat',5e12,1],['Human',7e13,18],['Cow',5e14,4],['Elephant',5e15,25],['Whale',5e16,30]];
+function rng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t^=t+Math.imul(t^(t>>>7),61|t);return (((t^(t>>>14))>>>0)+.5)/4294967296}}
+function run(p,progress=()=>{}){
+ const td=p.years*8760, len=Math.floor(1.5*td/p.dt+1e-8)+1;
+ if(len>5e6)throw Error('More than five million steps. Select 0.1 h or shorten development.');
+ let Nmax, a=Math.log(p.mean)/td;
+ const steps=Math.max(1,Math.floor(len/900)), adultStart=Math.max(0,Math.floor(len*.9)-1);
+ const returns=new Float64Array(Math.max(0,len-adultStart-1)), points=[],tail=[];
+ let maxMass=0, bsum=0, lastAdult=0, prevB=0;
+ function traverse(cb,phase){
+   let random=rng(p.seed), normal=Math.sqrt(-2*Math.log(random()))*Math.cos(2*Math.PI*random());
+   let b=Math.sqrt(Math.log1p(p.cv*p.cv)); Nmax=Math.exp(Math.log(p.mean)-.5*b*b+b*normal);
+   let N=Nmax*.01,m=MC*N,scale=Math.sqrt(p.dt/2);
+   for(let i=0;i<len;i++){
+     let det=a*N*(1-N/Nmax)*p.dt, s=Math.sqrt(N)*(p.phi+(1-p.phi)*(1-N/Nmax)**2)*scale;
+     let u=random()-.5,j=-s*Math.sign(u)*Math.log1p(-2*Math.abs(u)), d=det+j;
+     let BM=N*BC,BG=d>=0?EC*d/p.eta:0, H=(d>=0?(1-p.eta)*EC*d:KNEG*EC*Math.abs(d))+p.gamma*Math.abs(j),B=Math.max(BM+BG+H,1e-20);
+     m=Math.max(m+((B-H)*MC/EC-m*BC/EC)*p.dt,1e-20);
+     N=Math.max(N+d,1e-20);
+     cb(i,N,m,B,BM,BG,H,j,d,s);
+     if(i%100000===0)progress((phase+i/len)/2);
+   }
+ }
+ traverse((i,N,m,B,BM,BG,H,j,d,s)=>{
+   maxMass=Math.max(maxMass,m);
+   if(i%steps===0||i===len-1)points.push({t:i*p.dt/8760,N,m,B:B/3600,BM:BM/3600,BG:BG/3600,H:H/3600,j,d,s});
+   if(i>=adultStart){bsum+=B/3600;if(i>adultStart)returns[i-adultStart-1]=Math.log(B/prevB);prevB=B;}
+   if(i>=len-241&&i>adultStart)tail.push({t:i*p.dt/8760,r:returns[i-adultStart-1],B:B/3600});
+   lastAdult=m;
+ },0);
+ // Include the point following each qualifying point, as R growth_idx does.
+ let n=0,mx=0,my=0,C=0,V=0,Vy=0,prev=false;
+ traverse((i,N,m,B)=>{
+   let current=m<.9*maxMass;
+   if(current||prev){let x=Math.log(m),y=Math.log(B),dx=x-mx,dy=y-my;n++;mx+=dx/n;my+=dy/n;C+=dx*(y-my);V+=dx*(x-mx);Vy+=dy*(y-my)}
+   prev=current;
+ },1);
+ let beta=V>0?C/V:NaN,R2=V>0&&Vy>0?C*C/(V*Vy):NaN,intercept=my-beta*mx;
+ let sorted=returns.slice().sort(), nr=sorted.length, med=nr?(sorted[(nr-1)>>1]+sorted[nr>>1])/2:0, mean=0,mad=0,ss=0;
+ for(let r of sorted){mean+=r/nr;mad+=Math.abs(r-med)/nr}
+ for(let r of sorted)ss+=(r-mean)**2;
+ let sd=nr>1?Math.sqrt(ss/(nr-1)):0, aicG=Infinity,aicL=Infinity;
+ if(sd>0&&mad>0){aicG=4+nr*Math.log(2*Math.PI*sd*sd)+ss/(sd*sd);aicL=4+2*nr*(Math.log(2*mad)+1)}
+ let limit=Math.max(4*sd, 5*mad,1e-15), hist=Array.from({length:61},(_,i)=>[-limit+(i+.5)*2*limit/61,0]),outside=0,bin=2*limit/61;
+ for(let r of sorted){let i=Math.floor((r+limit)/bin);if(i>=0&&i<hist.length)hist[i][1]+=1/(nr*bin);else outside++}
+ progress(1);
+ return {p,len,Nmax,points,tail,beta,R2,intercept,maxMass,adultB:bsum/(len-adultStart),adultMass:lastAdult,mad,sd,mean,med,aicG,aicL,hist,limit,outside:nr?outside/nr:0,nGrowth:n};
+}
+function adult(N,p){const s=p.phi*Math.sqrt(N)*Math.sqrt(p.dt/2),A=BC,C0=p.phi*Math.sqrt(p.dt/2)*(EC*(1/(2*p.eta)+(1-p.eta+KNEG)/2)+p.gamma),E0=p.phi*Math.sqrt(p.dt/2)*EC/(BC*2*p.eta),n=Math.sqrt(N);return {N,m:MC*(N+E0*n),B:(A*N+C0*n)/3600,beta:(A+C0/(2*n))*(N+E0*n)/((A*N+C0*n)*(1+E0/(2*n)))}}
+return {run,adult,species,BC,EC,MC};
+})();
+if(typeof module!=='undefined')module.exports=Ontogeny;
+
+</script>
+<script>
+const M=Ontogeny,$=id=>document.getElementById(id),G='#94d5ad',B='#8ebbd5',Y='#dcc18c',GRAY='#748781',MUT='#89aa97',LINE='#344b3d';
+const fmt=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—',fnum=x=>!Number.isFinite(x)?'—':Math.abs(x)>=1000||Math.abs(x)>0&&Math.abs(x)<.01?x.toExponential(2):Number(x.toPrecision(4)).toString();
+function setup(id){const c=$(id),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return null;const dpi=Math.min(devicePixelRatio||1,2);c.width=w*dpi;c.height=h*dpi;const ctx=c.getContext('2d');ctx.scale(dpi,dpi);ctx.clearRect(0,0,w,h);ctx.font='11px "IBM Plex Mono", monospace';return {c,ctx,w,h}}
+function plot(id,series,o={}){
+ const q=setup(id);if(!q)return;const {ctx,w,h}=q,r=w-12,t=12,b=h-39;
+ let pts=series.flatMap(s=>s.p).filter(x=>Number.isFinite(x[0])&&Number.isFinite(x[1]));if(!pts.length)return;
+ let xmin=o.xmin??Math.min(...pts.map(x=>x[0])),xmax=o.xmax??Math.max(...pts.map(x=>x[0])),ymin=o.ymin??Math.min(...pts.map(x=>x[1])),ymax=o.ymax??Math.max(...pts.map(x=>x[1]));if(ymax===ymin)ymax=ymin+1;if(xmax===xmin)xmax=xmin+1;
+ const tickWidth=Math.max(...Array.from({length:5},(_,i)=>ctx.measureText((o.yfmt||fnum)(ymin+(ymax-ymin)*i/4)).width));
+ const l=Math.max(80,Math.ceil(tickWidth)+29);
+ let X=x=>l+(x-xmin)/(xmax-xmin)*(r-l),Y=y=>b-(y-ymin)/(ymax-ymin)*(b-t);ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,b);ctx.lineTo(r,b);ctx.stroke();ctx.fillStyle=MUT;
+ for(let i=0;i<=4;i++){let y=ymin+(ymax-ymin)*i/4,py=Y(y);ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(l,py);ctx.lineTo(r,py);ctx.stroke();ctx.globalAlpha=1;ctx.textAlign='right';ctx.fillText((o.yfmt||fnum)(y),l-6,py+4)}
+ for(let i=0;i<=4;i++){let x=xmin+(xmax-xmin)*i/4;ctx.textAlign=i===0?'left':i===4?'right':'center';ctx.fillText((o.xfmt||fnum)(x),X(x),b+15)}
+ ctx.textAlign='center';ctx.fillText(o.xlabel||'',(l+r)/2,h-5);
+ ctx.save();ctx.translate(12,(t+b)/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.ylabel||'',0,0);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.rect(l-1,t-1,r-l+2,b-t+2);ctx.clip();
+ if(o.depth){for(let d of [200,1000,4000]){ctx.strokeStyle=LINE;ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(X(d),t);ctx.lineTo(X(d),b);ctx.stroke()}ctx.setLineDash([])}
+ for(let s of series){ctx.strokeStyle=s.color||G;ctx.fillStyle=s.color||G;ctx.lineWidth=s.width||1.7;ctx.setLineDash(s.dash||[]);ctx.beginPath();let start=false;for(let pt of s.p){if(!Number.isFinite(pt[0])||!Number.isFinite(pt[1])){start=false;continue}if(!start){ctx.moveTo(X(pt[0]),Y(pt[1]));start=true}else ctx.lineTo(X(pt[0]),Y(pt[1]))}if(!s.point)ctx.stroke();ctx.setLineDash([]);if(s.point)for(let pt of s.p){ctx.beginPath();ctx.arc(X(pt[0]),Y(pt[1]),s.size||4,0,Math.PI*2);ctx.fill()}}ctx.restore()
+}
+
+let result=null,worker=null,playing=false,frame=0,lastPaint=0,startTime=0,startIndex=0,job=0;
+const INTEGRATION_STEP_HOURS = 0.1;
+function read(){return {mean:M.species[+$('species').value][1],years: +$('years').value,cv:+$('cv').value,gamma:+$('gamma').value,phi:+$('phi').value,eta:+$('eta').value,dt:INTEGRATION_STEP_HOURS,seed:+$('seed').value}}
+function labels(){let p=read();for(let key of ['gamma','phi','eta','cv'])$(key+'Out').textContent=fmt(p[key],key==='gamma'?3:2);$('speciesInfo').textContent='Mean Nmax = '+fnum(p.mean)+' cells · '+fnum(p.mean*M.MC)+' kg cellular mass';}
+function stop(){playing=false;cancelAnimationFrame(frame);$('play').textContent='[play]'}
+function dirty(){stop();labels();$('status').textContent='Parameters changed. Run to apply.'}
+function setSpecies(){let item=M.species[+$('species').value];$('years').value=item[2];dirty()}
+function simulation(){
+ stop();labels();let p=read();if(!(p.years>=.001&&p.years<=40&&Number.isInteger(p.seed)&&p.seed>=0&&p.seed<=4294967295)){ $('status').textContent='Check development time and seed.'; return}
+ if(Math.floor(1.5*p.years*8760/p.dt+1e-8)+1>5e6){$('status').textContent='Too many steps. Shorten development time.';return}
+ if(worker)worker.terminate();let id=++job;let locked=['species','years','gamma','phi','eta','cv','seed','realization','noHeat','noNoise','reset'];locked.forEach(k=>$(k).disabled=true);$('progress').style.width='0%';$('status').textContent='Integrating growth…';$('run').disabled=true;for(let key of ['play','rewind','time','export'])$(key).disabled=true;
+ function receive(msg){if(id!==job)return;if(msg.progress!==undefined){$('progress').style.width=(msg.progress*100)+'%';return}if(worker){worker.terminate();worker=null}$('run').disabled=false;locked.forEach(k=>$(k).disabled=false);if(msg.error){$('status').textContent=msg.error;return}result=msg.result;$('progress').style.width='100%';$('status').textContent=result.len.toLocaleString()+' steps · seed '+result.p.seed;for(let key of ['play','rewind','time','export'])$(key).disabled=false;$('time').max=result.points.length-1;$('time').value=0;staticPlots();render();}
+ try{const source=$('model').textContent+'\nself.onmessage=e=>{try{let result=Ontogeny.run(e.data,progress=>postMessage({progress}));postMessage({result})}catch(err){postMessage({error:err.message})}}';let u=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worker=new Worker(u);URL.revokeObjectURL(u);worker.onmessage=e=>receive(e.data);worker.onerror=e=>receive({error:'Simulation worker failed: '+e.message});worker.postMessage(p)}catch(e){setTimeout(()=>{try{receive({result:M.run(p,v=>receive({progress:v}))})}catch(err){receive({error:err.message})}},25)}
+}
+function drawCells(pt){let q=setup('cells');if(!q)return;let {ctx,w,h}=q,cx=w/2,cy=h/2,r=Math.min(w,h)*.43,frac=Math.max(0,Math.min(1,pt.N/result.Nmax)),n=Math.round(230*frac);ctx.strokeStyle=LINE;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);let a=2.39996323;
+ for(let i=0;i<n;i++){let d=r*.91*Math.sqrt((i+.5)/230),theta=i*a;ctx.fillStyle=i%13===0?Y:G;ctx.globalAlpha=.6+(i%5)*.09;ctx.beginPath();ctx.arc(cx+d*Math.cos(theta),cy+d*Math.sin(theta),Math.max(1.8,r*.036),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.font='12px "IBM Plex Mono",monospace';ctx.fillStyle=G;ctx.textAlign='left';ctx.fillText(fmt(100*pt.N/result.Nmax,1)+'% Nmax',8,16)}
+function render(){if(!result)return;let pts=result.points,i=Math.min(pts.length-1,+$('time').value),pt=pts[i],p=result.p;
+ $('timeOut').textContent=p.years<.2?fmt(pt.t*365,1)+' d / '+fmt(p.years*1.5*365,1)+' d':fmt(pt.t,2)+' yr / '+fmt(p.years*1.5,2)+' yr';
+ $('stage').textContent=(pt.m<.9*result.maxMass?'Development':'Near adult mass')+' · Nmax '+fnum(result.Nmax);$('massVal').textContent=fnum(pt.m);$('bVal').textContent=fnum(pt.B);$('nVal').textContent=fnum(pt.N);
+ for(let [key,value] of [['bm',pt.BM],['bg',pt.BG],['h',pt.H]]){$(key+'Bar').style.width=(100*value/pt.B)+'%';$(key+'Val').textContent=fnum(value)+' W · '+fmt(100*value/pt.B,1)+'%'}
+ drawCells(pt);let o={xmin:0,xmax:p.years*1.5,xlabel:p.years<.2?'Age (days)':'Age (years)',xfmt:p.years<.2?x=>fmt(x*365,0):x=>fmt(x,1),ymin:0}, marker=y=>({p:[[pt.t,y]],point:true,color:Y,size:4});
+ plot('growth',[{p:pts.map(x=>[x.t,x.m])},marker(pt.m)],{...o,ylabel:'Body mass (kg)'});
+}
+function staticPlots(){if(!result)return;let r=result,p=r.p,a=M.adult(r.Nmax,p);
+ $('beta').textContent=fmt(r.beta);$('betaS').textContent=fmt(a.beta);$('finalMass').textContent=fnum(r.adultMass);$('sigma').textContent=fnum(r.mad);
+ let arr=Array.from({length:181},(_,i)=>{let x=10+i*7/180;return [x,M.adult(10**x,p).beta]});
+ plot('adult',[{p:[[10,.75],[17,.75]],color:GRAY,dash:[4,4]},{p:arr},{p:[[Math.log10(r.Nmax),a.beta]],point:true,color:Y}],{xmin:Math.min(10,Math.log10(r.Nmax)),xmax:Math.max(17,Math.log10(r.Nmax)),ymin:.45,ymax:Math.max(1.015,a.beta),ylabel:'βₛ',xlabel:'log₁₀(Nmax)',xfmt:x=>fmt(x,1),yfmt:x=>fmt(x,2)});
+ plot('returns',[{p:r.tail.map((x,i)=>[i+1,x.r]),color:B}],{xlabel:'Time step',ylabel:'Fluctuations (r)'});
+ if(r.mad>0&&r.sd>0){let curve=Array.from({length:181},(_,i)=>-r.limit+2*r.limit*i/180), lap=curve.map(x=>[x,Math.exp(-Math.abs(x-r.med)/r.mad)/(2*r.mad)]),gau=curve.map(x=>[x,Math.exp(-.5*((x-r.mean)/r.sd)**2)/(Math.sqrt(2*Math.PI)*r.sd)]);
+ let bin=2*r.limit/r.hist.length,outline=[[-r.limit,0],...r.hist.flatMap(([x,y])=>[[x-bin/2,y],[x+bin/2,y]]),[r.limit,0]];plot('hist',[{p:outline,color:G},{p:gau,color:B},{p:lap,color:Y}],{ymin:0,xlabel:'Fluctuations (r)',ylabel:'Probability density'});$('aic').textContent='AIC favours '+(r.aicL<r.aicG?'Laplace':'Gaussian')+' · ΔAIC = '+fnum(Math.abs(r.aicL-r.aicG))+' · '+fmt(100*r.outside,1)+'% outside plot range';
+ }else{plot('hist',[{p:[[0,1]],point:true,color:G}],{xmin:-1,xmax:1,ymin:0,xlabel:'Fluctuations r',ylabel:'Probability mass'});$('aic').textContent='Zero variance: continuous distribution fit undefined.'}
+}
+for(let key of ['gamma','phi','eta','cv','years','seed'])$(key).addEventListener('input',dirty);
+$('species').addEventListener('change',setSpecies);$('run').onclick=simulation;
+$('realization').onclick=()=>{$('seed').value=(+$('seed').value+1)>>>0;simulation()};
+$('noHeat').onclick=()=>{$('gamma').value=0;simulation()};$('noNoise').onclick=()=>{$('gamma').value=0;$('phi').value=0;simulation()};
+$('reset').onclick=()=>{Object.entries({species:0,years:30/365,gamma:.1,phi:.5,eta:.7,cv:.2,seed:42}).forEach(([k,v])=>$(k).value=v);simulation()};
+$('time').addEventListener('input',()=>{stop();render()});$('rewind').onclick=()=>{stop();$('time').value=0;render()};
+$('play').onclick=()=>{if(!result)return;if(playing){stop();return}if(+$('time').value>=+$('time').max)$('time').value=0;playing=true;startTime=performance.now();startIndex=+$('time').value;$('play').textContent='[pause]';function tick(now){let i=Math.min(+$('time').max,Math.floor(startIndex+(now-startTime)*+$('time').max/25000));if(now-lastPaint>45||i===+$('time').max){$('time').value=i;render();lastPaint=now}if(playing&&i<+$('time').max)frame=requestAnimationFrame(tick);else stop()}frame=requestAnimationFrame(tick)};
+$('export').onclick=()=>{if(!result)return;let r=result,keys=['t','N','m','B','BM','BG','H','j','d','s'],rows=[['age_years','cells','mass_kg','B_W','maintenance_W','growth_W','heat_W','jump_cells','net_cell_increment','jump_laplace_scale','seed','Nmax','gamma','phi','eta','dt_hours','development_years']];for(let x of r.points)rows.push([...keys.map(k=>x[k]),r.p.seed,r.Nmax,r.p.gamma,r.p.phi,r.p.eta,r.p.dt,r.p.years]);let url=URL.createObjectURL(new Blob([rows.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));let a=document.createElement('a');a.href=url;a.download='ontogenetic-trajectory-sampled.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>{staticPlots();render()},150)});labels();simulation();
+</script></body></html>
