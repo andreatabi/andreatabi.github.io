@@ -47,7 +47,9 @@ header h1{font-size:15px;line-height:1.6;letter-spacing:0}
 <div class="control"><label for="cv">Individual variability (CV) <output id="cvOut"></output></label><input id="cv" type="range" min="0" max=".5" step=".01" value=".2"><small>Lognormal variation in carrying capacity</small></div>
 <div class="control"><label for="seed">Random seed</label><input id="seed" type="number" value="1985" min="0" max="4294967295" step="1"></div>
 <button class="bigbutton" id="run">[run simulation]</button><div class="progress" aria-hidden="true"><div id="progress"></div></div><p class="status" id="status" role="status">Initializing…</p>
-<div class="presets"><button id="realization">[new individual]</button><button id="noHeat">[γ = 0]</button><button id="noNoise">[φ = 0, γ = 0]</button><button id="reset">[reset parameters]</button><button id="export" disabled>[export trajectory]</button></div>
+<div class="presets"><button id="realization">[new individual]</button><button id="noHeat">[γ = 0]</button><button id="noNoise">[φ = 0, γ = 0]</button><button id="reset">[reset parameters]</button>
+<button id="export" hidden>[export trajectory]</button></div>
+
 <hr class="rule"><h3>CELLULAR CONSTANTS</h3><p class="hint">B꜀ = 1.08 × 10⁻⁷ J/h<br>E꜀ = 3.7 × 10⁻⁷ J<br>m꜀ = 10⁻¹² kg<br>θ = 2 · κₐ = 0.3</p>
 </aside>
 <section class="results">
