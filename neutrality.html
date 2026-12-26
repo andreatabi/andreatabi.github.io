@@ -74,7 +74,7 @@ canvas{height:245px}canvas.signal{height:210px}
 <div class="control"><label for="p">log₁₀(φ) <output id="pOut"></output></label><input id="p" type="range" min="-7" max="0" step="any" value="-6.1067159500947"><small>Effective amplitude</small></div>
 
 <div class="presets"><button id="independent">[independent cells]</button><button id="sync">[synchronized cells]</button><button id="figure" title="Original R input 10⁻⁴; effective φ = 2.236 × 10⁻⁵">[figure 2 · converted φ]</button><button id="neutral">[use KL minimum]</button><button id="reset">[reset parameters]</button></div>
-<button id="csv">[export data]</button>
+<button id="csv" hidden>[export data]</button>
 </aside></div>
 <section class="results secondary-results" aria-label="Additional model plots"><div class="chart-grid three-columns">
 <section class="chart"><div class="chart-head"><h3>Information neutrality</h3><small id="minimumText"></small></div><div class="legend"><span class="gold">Minimum</span><span class="violet">Selected α</span></div><canvas id="kl" role="img" aria-label="KL divergence against correlation exponent with the minimum marked"></canvas></section>
