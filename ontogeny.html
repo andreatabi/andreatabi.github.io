@@ -105,7 +105,7 @@ header h1{font-size:15px;line-height:1.6;letter-spacing:0}
 <footer class="footer">&copy; 2026 Andrea Tabi</footer>
 </main>
 <script id="model">
-// Port of SOGM from supplied functions.R. dt in hours, power in J/h internally.
+
 const Ontogeny=(()=>{
 const BC=1.08e-7, EC=3.7e-7, MC=1e-12, KNEG=.3;
 const species=[['Mouse',1e10,30/365],['Cat',5e12,1],['Human',7e13,18],['Cow',5e14,4],['Elephant',5e15,25],['Whale',5e16,30]];
@@ -138,7 +138,7 @@ function run(p,progress=()=>{}){
    if(i>=len-241&&i>adultStart)tail.push({t:i*p.dt/8760,r:returns[i-adultStart-1],B:B/3600});
    lastAdult=m;
  },0);
- // Include the point following each qualifying point, as R growth_idx does.
+ 
  let n=0,mx=0,my=0,C=0,V=0,Vy=0,prev=false;
  traverse((i,N,m,B)=>{
    let current=m<.9*maxMass;
@@ -223,4 +223,11 @@ $('time').addEventListener('input',()=>{stop();render()});$('rewind').onclick=()
 $('play').onclick=()=>{if(!result)return;if(playing){stop();return}if(+$('time').value>=+$('time').max)$('time').value=0;playing=true;startTime=performance.now();startIndex=+$('time').value;$('play').textContent='[pause]';function tick(now){let i=Math.min(+$('time').max,Math.floor(startIndex+(now-startTime)*+$('time').max/25000));if(now-lastPaint>45||i===+$('time').max){$('time').value=i;render();lastPaint=now}if(playing&&i<+$('time').max)frame=requestAnimationFrame(tick);else stop()}frame=requestAnimationFrame(tick)};
 $('export').onclick=()=>{if(!result)return;let r=result,keys=['t','N','m','B','BM','BG','H','j','d','s'],rows=[['age_years','cells','mass_kg','B_W','maintenance_W','growth_W','heat_W','jump_cells','net_cell_increment','jump_laplace_scale','seed','Nmax','gamma','phi','eta','dt_hours','development_years']];for(let x of r.points)rows.push([...keys.map(k=>x[k]),r.p.seed,r.Nmax,r.p.gamma,r.p.phi,r.p.eta,r.p.dt,r.p.years]);let url=URL.createObjectURL(new Blob([rows.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));let a=document.createElement('a');a.href=url;a.download='ontogenetic-trajectory-sampled.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
 let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>{staticPlots();render()},150)});labels();simulation();
-</script></body></html>
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXPCZNP2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</body></html>
