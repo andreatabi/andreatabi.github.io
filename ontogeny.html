@@ -34,7 +34,15 @@ header nav a{font:400 14px "Share Tech Mono",monospace;letter-spacing:.4px}
 header h1{font-size:15px;line-height:1.6;letter-spacing:0}
 .footer{font-size:11px;color:#739c80;margin-top:40px;padding-top:15px}
 </style></head>
-<body><main>
+<body>
+ <script data-goatcounter="https://atabi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXPCZNP2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+ <main>
 <header><nav aria-label="Archive navigation"><a href="index.html">[home]</a><a href="research.html">[research]</a><a href="projects.html">[projects]</a></nav>
  <h1>Metabolic fluctuations explain allometric scaling diversity</h1> </header>
 <div class="lab"><aside class="controls">
@@ -223,11 +231,5 @@ $('time').addEventListener('input',()=>{stop();render()});$('rewind').onclick=()
 $('play').onclick=()=>{if(!result)return;if(playing){stop();return}if(+$('time').value>=+$('time').max)$('time').value=0;playing=true;startTime=performance.now();startIndex=+$('time').value;$('play').textContent='[pause]';function tick(now){let i=Math.min(+$('time').max,Math.floor(startIndex+(now-startTime)*+$('time').max/25000));if(now-lastPaint>45||i===+$('time').max){$('time').value=i;render();lastPaint=now}if(playing&&i<+$('time').max)frame=requestAnimationFrame(tick);else stop()}frame=requestAnimationFrame(tick)};
 $('export').onclick=()=>{if(!result)return;let r=result,keys=['t','N','m','B','BM','BG','H','j','d','s'],rows=[['age_years','cells','mass_kg','B_W','maintenance_W','growth_W','heat_W','jump_cells','net_cell_increment','jump_laplace_scale','seed','Nmax','gamma','phi','eta','dt_hours','development_years']];for(let x of r.points)rows.push([...keys.map(k=>x[k]),r.p.seed,r.Nmax,r.p.gamma,r.p.phi,r.p.eta,r.p.dt,r.p.years]);let url=URL.createObjectURL(new Blob([rows.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));let a=document.createElement('a');a.href=url;a.download='ontogenetic-trajectory-sampled.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
 let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>{staticPlots();render()},150)});labels();simulation();
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXPCZNP2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+</script> 
 </body></html>
